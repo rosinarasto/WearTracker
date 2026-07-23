@@ -6,6 +6,11 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+  address: 0.0.0.0
+
+logging:
+  level:
+    org.flywaydb: DEBUG
 
 ---
 spring:
@@ -19,11 +24,13 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     open-in-view: false
     properties:
       hibernate:
         format_sql: true
+  flyway:
+    locations: classpath:db/migration
 
 ---
 spring:
@@ -37,5 +44,5 @@ spring:
     driver-class-name: org.h2.Driver
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     open-in-view: false
