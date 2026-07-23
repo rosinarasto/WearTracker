@@ -2,7 +2,19 @@
 
 ## PostgreSQL + Docker
 
-Start the database and backend together:
+Start only PostgreSQL, then run the backend from your IDE or with Gradle:
+
+```bash
+docker compose -f docker-compose.db.yml up -d
+```
+
+Stop the standalone database without deleting its data:
+
+```bash
+docker compose -f docker-compose.db.yml down
+```
+
+Start the database and backend together instead:
 
 ```bash
 docker compose up --build
