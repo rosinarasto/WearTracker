@@ -11,7 +11,7 @@ import jakarta.persistence.Table
 
 @Entity
 @Table(name = "gear")
-open class GearEntity(
+class GearEntity(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

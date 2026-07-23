@@ -12,7 +12,7 @@ import jakarta.persistence.Table
 
 @Entity
 @Table(name = "component")
-open class ComponentEntity(
+class ComponentEntity(
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
