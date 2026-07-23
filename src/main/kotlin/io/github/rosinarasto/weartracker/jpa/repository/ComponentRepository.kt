@@ -13,11 +13,17 @@ import org.springframework.stereotype.Repository
 @Repository
 interface ComponentRepository : JpaRepository<ComponentEntity, Long> {
 
+    /**
+     * Finds all [ComponentEntity] objects associated with a specific [GearEntity] by its ID.
+     * @param gearId The ID of the [GearEntity] for which to retrieve associated [ComponentEntity] objects.
+     *
+     * @return A list of [ComponentEntity] objects associated with the specified [GearEntity].
+     */
     @Query(
         """
             select c
             from ComponentEntity c
-            where c.gear = :gear
+            where c.gear.id = :gearId
             """)
-    fun findAllByGear(@Param("gear") gear: GearEntity): List<ComponentEntity>
+    fun findAllByGearId(@Param("gearId") gearId: Long): List<ComponentEntity>
 }
