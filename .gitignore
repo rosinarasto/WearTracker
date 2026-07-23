@@ -1,5 +1,8 @@
 # Dependencies
 node_modules/
 
+# Expo local state
+.expo/
+
 # JetBrains IDE project files
 .idea/
