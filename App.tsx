@@ -3,15 +3,17 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
 import '@/global.css';
+import GearListScreen from "@/screens/GearListScreen";
 
 export default function App() {
   return (
     
     <GluestackUIProvider mode="dark">
-      <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+        <GearListScreen></GearListScreen>
+    {/*  <View style={styles.container}>*/}
+    {/*  <Text>Open up App.tsx to start working on your app!</Text>*/}
+    {/*  <StatusBar style="auto" />*/}
+    {/*</View>*/}
     </GluestackUIProvider>
   
   );
